@@ -1,0 +1,6 @@
+<section class="panel">
+    <p class="eyebrow">Erreur 404</p>
+    <h1>Page introuvable</h1>
+    <p class="lead">La page demandée n'existe pas ou n'est plus disponible.</p>
+    <a class="button" href="index.php?page=home">Retour à l'accueil</a>
+</section>
