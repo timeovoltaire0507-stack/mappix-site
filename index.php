@@ -1,16 +1,12 @@
 <?php
+$allowedPages = ['home', 'about', 'services', 'blog', 'contact', 'legal'];
 $page = $_GET['page'] ?? 'home';
-$title = strtoupper($page);
 
-include __DIR__ . '/includes/header.php';
-
-$allowed = ['home', 'contact'];
-
-if (!in_array($page, $allowed)) {
-    echo"<h2>404 - Page introuvable</h2>";
-} else {
-    include __DIR__ . "/pages/$page.php";
+if (!is_string($page) || !in_array($page, $allowedPages, true)) {
+    http_response_code(404);
+    $page = 'not-found';
 }
-    
-    
-include __DIR__ . '/includes/footer.php';
+
+require __DIR__ . '/includes/header.php';
+require __DIR__ . '/pages/' . $page . '.php';
+require __DIR__ . '/includes/footer.php';
